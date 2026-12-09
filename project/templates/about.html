@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About  </title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='cars.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container header-content" aria-label="Main navigation">
+            <a class="wordmark" href="{{ url_for('home') }}">Home</a>
+            <a class="wordmark" href="{{ url_for('about') }}" aria-current="page">About</a>
+           
+            <a class="wordmark" href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        
+
+        <section class="details" aria-labelledby="details-title">
+            <div class="container details-content">
+                <h2 id="details-title">Design philosophy</h2>
+                <div class="details-grid">
+                    <article>
+                        <h3>Everyday comfort</h3>
+                        <p>The cabin is designed for driver and passenger comfort, with controls placed within easy reach.</p>
+                    </article>
+                    <article>
+                        <h3>On-road performance</h3>
+                        <p> focuses on responsive handling and stability for smooth driving in the city and on the highway.</p>
+                    </article>
+                </div>
+                 
+            </div>
+        </section>
+    </main>
+     <footer >
+        <div class="footer">
+            <p>Company Name</p>
+        </div>
+    </footer>
+</body>
+</html>

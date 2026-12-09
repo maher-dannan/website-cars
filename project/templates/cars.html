@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ cars.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cars.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container header-content" aria-label="Main navigation">
+            <a class="wordmark" href="{{ url_for('home') }}">Home</a>
+            <a class="wordmark" href="{{ url_for('about') }}">About</a>
+            
+            <a class="wordmark" href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        
+
+        <section class="details" aria-labelledby="details-title">
+            <div class="container details-content">
+                <h2 id="details-title">Design philosophy</h2>
+                <div class="details-grid vehicle-details">
+                    <article>
+                        <img src="{{cars.thumbnail}}" width="600"  alt="{{ cars.title }}">
+                        <h3>{{cars.brand}}</h3>
+                        <p>{{cars.title}}</p>
+                        <p >{{ cars.price }} €</p>
+
+                        <p>Warranty: {{cars.warrantyInformation}}</p>
+                        <p>Width: {{cars.dimensions['width']}}</p>
+                        <p>Height: {{cars.dimensions['height']}}</p>
+                        <p>Depth: {{cars.dimensions['depth']}}</p>
+                        <p>Description: {{cars.description}}</p>
+                        
+                    </article>
+                    <article>
+                        <h3>On-road performance</h3>
+                        {% for car in cars['reviews'] %}
+                            <p>Rating: {{car.rating}}</p>
+                            <p >Comment: {{ car.comment }} </p>
+                            <p>Name: {{car.reviewerName}}</p>
+                        {% endfor %}
+                    </article>
+                </div>
+                <a class="button button-primary details-return" href="{{ url_for('home') }}">
+                    <span aria-hidden="true">&larr;</span> Back to Home
+                </a>
+            </div>
+        </section>
+    </main>
+     <footer >
+        <div class="footer">
+            <p>Company Name</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,246 @@
+:root {
+    --ink: #171d25;
+    --muted: #505b68;
+    --paper: #fff;
+    --canvas: #f3f4f6;
+    --line: #dce0e5;
+    --accent: #a63a16;
+    --accent-hover: #80290d;
+    --radius: 1rem;
+    color: var(--ink);
+    background: var(--canvas);
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, p, figure {
+    margin: 0;
+}
+
+h1, .details h2 {
+    margin-block-end: 1.5rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid #aa411c;
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    color: #fff;
+    background: var(--ink);
+    border-block-end: 3px solid #ee895f;
+}
+
+.header-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 4.5rem;
+    padding-block: 0.65rem;
+}
+
+.wordmark {
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.5rem;
+    font-weight: 650;
+}
+
+.wordmark:hover,
+.wordmark[aria-current="page"] {
+    background: #353d49;
+}
+
+.wordmark:focus-visible {
+    outline-color: #ffb393;
+}
+
+.catalogue,
+.details {
+    padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+
+.vehicle-grid,
+.details-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.vehicle-card,
+.details-grid article,
+.details-contact {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: 0 6px 20px rgb(23 29 37 / 5%);
+}
+
+.vehicle-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.vehicle-photo,
+.vehicle-details img {
+    background: #e9edf0;
+}
+
+.vehicle-photo img,
+.vehicle-details img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+.vehicle-copy,
+.details-grid article,
+.details-contact {
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.vehicle-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.vehicle-brand {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.vehicle-copy h2,
+.details-grid h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.vehicle-price {
+    margin-block: auto 0.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1rem;
+    border: 0;
+    border-radius: 0.55rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button-primary {
+    color: #fff;
+    background: var(--accent);
+}
+
+.button-primary:hover {
+    background: var(--accent-hover);
+}
+
+.vehicle-details {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.vehicle-details img {
+    margin-block-end: 1rem;
+    border-radius: 0.6rem;
+}
+
+.details-grid p {
+    margin-block-start: 0.5rem;
+    color: var(--muted);
+}
+
+.details-return {
+    margin-block-start: 1.5rem;
+}
+
+.contact-page .details-content {
+    max-width: 30rem;
+}
+
+.details-contact {
+    display: grid;
+    gap: 1rem;
+}
+
+.details-contact label {
+    display: inline-block;
+    margin-block-end: 0.35rem;
+    font-weight: 700;
+}
+
+.details-contact input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #7d8794;
+    border-radius: 0.5rem;
+    color: var(--ink);
+    font: inherit;
+}
+
+.details-contact button {
+    width: 100%;
+}
+
+.footer {
+    padding: 1.25rem 1rem;
+    border-block-start: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+@media (max-width: 42rem) {
+    .vehicle-details {
+        grid-template-columns: 1fr;
+    }
+}

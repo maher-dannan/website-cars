@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cars.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container header-content" aria-label="Main navigation">
+            <a class="wordmark" href="{{ url_for('home') }}" aria-current="page">Home</a>
+            <a class="wordmark" href="{{ url_for('about') }}">About</a>
+          
+            <a class="wordmark" href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container catalogue">
+        <h1>Vehicles</h1>
+        <div class="vehicle-grid">
+            {% for car in cars %}
+            <article class="vehicle-card">
+                <figure class="vehicle-photo">
+                    <img src="{{ car.images[0] }}" width="600" height="450" alt="{{ car.title }}">
+                </figure>
+                <div class="vehicle-copy">
+                    <p class="vehicle-brand">{{ car.brand }}</p>
+                    <h2>{{ car.title }}</h2>
+                    <p class="vehicle-price">{{ car.price }}</p>
+                    <a class="button button-primary" href="cars/{{ car.id }}">
+                        View details <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+     <footer >
+        <div class="footer">
+            <p>Company Name</p>
+        </div>
+    </footer>
+</body>
+</html>

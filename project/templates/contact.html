@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cars.css') }}">
+</head>
+<body class="contact-page">
+    <header class="site-header">
+        <nav class="container header-content" aria-label="Main navigation">
+            <a class="wordmark" href="{{ url_for('home') }}">Home</a>
+            <a class="wordmark" href="{{ url_for('about') }}">About</a>
+           
+            <a class="wordmark" href="{{ url_for('contact') }}" aria-current="page">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        
+
+        <section class="details" aria-labelledby="details-title">
+            <div class="container details-content">
+                <h2 id="details-title">Contact us</h2>
+                <div class="details-contact">
+                    <article>
+                        <label for="contact-name">Name</label>
+                        <p><input id="contact-name" name="name"></p>
+                    </article>
+                    <article>
+                        <label for="contact-email">Email</label>
+                        <p> <input id="contact-email" name="email" type="email"></p>
+                    </article>
+                    <article>
+                         
+                        <p> <button class="button button-primary">Send now</button></p>
+                    </article>
+                </div>
+                 
+            </div>
+        </section>
+    </main>
+    <footer >
+        <div class="footer">
+            <p>Company Name</p>
+        </div>
+    </footer>
+</body>
+</html>
